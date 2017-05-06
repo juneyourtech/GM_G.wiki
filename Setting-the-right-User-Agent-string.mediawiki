@@ -1,3 +1,19 @@
 ==Hangouts==
 
 ...
+* In about:config — do the following to override the default browser user agent to identify as a desktop browser — for Hangouts only:
+- Create a string setting named
+
+:general.useragent.hangouts.google.com
+
+and set its value to
+
+:Mozilla/5.0 (X11; Linux armv7l; rv:38.0) Gecko/38.0 IceCat/38.8.0
+
+This UA string is for GNU IceCat 38.8, and the string does several thigs: two parameters report the browser as a desktop app, while one parameter corresponds to most lower-end Android devices.
+
+X11 is the platform part of the string, and as such, stands for the X Window System. The 32-bit Windows equivalent is 'Win32'.
+
+While this is one of the main markers, that the system used is a desktop system, then it's actually the lack of either 'Android' or 'Mobile' parameters in the string.
+
+armv7l is the CPU architecture the browser is running on, and here, it's ARMv7, and 'l' probably stands for low-endian. 38.0 is the browser version.
