@@ -58,7 +58,8 @@ To wit:
 *<code>Linux</code> is the operating system.
 *<code>armv7l</code> is the CPU architecture the browser is running on. This is the part that can vary device-by-device, and a diligent user might want to specify one on their own. Here, it's ARMv7, and 'l' probably stands for low-endian.
 *While these are the main markers, that the system reported as a desktop system, then it's actually the omission of <code>Android</code>, <code>Mobile</code>, and <code>Tablet</code> parameters in the string that tells outright, that it's a non-mobile browser.
-* <code>38.0</code>is the browser version and the revision number of the Gecko rendering engine. Up until the last parameter, the user must specify an integer, such as 38.0, but ''not'' 38.8.0. Only at IceCat/38.8.0 can the full version number be used. When it's Firefox, then it can stay at 38.0 or whichever version is in use.
+* <code>38.0</code> is the browser version and the revision number of the Gecko rendering engine. Up until the last parameter, the user must specify an integer, such as <code>38.0</code> — but ''not'' 38.8.0.
+* Only at <code>IceCat/38.8.0</code> can the full IceCat version number be used. When it's Firefox, then it can stay at 38.0 or whichever version is in use.
 
 ==References==
 <references/>
