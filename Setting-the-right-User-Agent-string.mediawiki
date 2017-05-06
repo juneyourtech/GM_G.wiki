@@ -1,19 +1,64 @@
-==Hangouts==
+'''Using the Hangowts and Bloggr userstyles requires, that the Gecko-based browser (Firefox et al.), for which the userstyles were designed, identify itself as a desktop browser for Blogger and Hangouts sites.'''
 
-...
-* In about:config — do the following to override the default browser user agent to identify as a desktop browser — for Hangouts only:
-- Create a string setting named
+Thus it's important to specify the right UA string, as Firefox and its derivatives allow one to specify user agent overrides.
 
-:general.useragent.hangouts.google.com
+It would appear simple to identify oneself as a desktop browser by copying the UA string of one's Firefox browser, and omitting the Android and Mobile parameters from it.
 
-and set its value to
+My personal preference is not to recommend this, because that UA string would not be entirely accurate.
 
-:Mozilla/5.0 (X11; Linux armv7l; rv:38.0) Gecko/38.0 IceCat/38.8.0
+Furthermore, GNU IceCat, which is based on Firefox, does not come with a Firefox-like UA string, but something much shorter. While one can choose to identify as desktop Firefox, then identifying as a Gecko browser that is not Firefox, has its perks.
 
-This UA string is for GNU IceCat 38.8, and the string does several thigs: two parameters report the browser as a desktop app, while one parameter corresponds to most lower-end Android devices.
+'''The main idea outlined in this wiki is to identify as a desktop browser and to include additional information that is otherwise as close as possible about the actual device and the environment.'''
 
-X11 is the platform part of the string, and as such, stands for the X Window System. The 32-bit Windows equivalent is 'Win32'.
+==A small primer on user-agent strings==
+For the non-initiated: The user-agent string (<abbr title="also known as">aka</abbr> UA string) is a piece of small text that identifies the browser and many other things about the device in use to the server when a web browser (i.e. a user agent) requests a web page.
 
-While this is one of the main markers, that the system used is a desktop system, then it's actually the lack of either 'Android' or 'Mobile' parameters in the string.
+User agent strings have been in use since the dawn of the web, and modern ones incidentally reveal a good measure about the history browsers. (no, not your browser history.)
 
-armv7l is the CPU architecture the browser is running on, and here, it's ARMv7, and 'l' probably stands for low-endian. 38.0 is the browser version.
+In effect, a user-agent string can tell a lot about the computing environment and its capabilities. This is useful to advanced sites, as they very commonly use server-side browser sniffing in order to serve content for specific devices and browsers.
+
+This is a sample user-agent string for GNU IceCat that identifies itself as a desktop browser:
+
+ Mozilla/5.0 (X11; Linux armv7l; rv:38.0) Gecko/38.0 IceCat/38.8.0
+
+As it is, this and other UA strings usually contain the following:<ref>[https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/User-Agent/Firefox#General_form User-Agent/Firefox - Mozilla Developer Network]</ref>
+* platform —
+** the graphical environment. <code>X11</code> is such in UNIX, Linux, and *BSD.
+** the operating system name and major version. These can be Windows, Linux, Android, or some other.
+** CPU architecture (<code>armv7l</code>). The parameter name depends on the operating system, as each OS has its own CPU naming nomenclature. This is important when it comes time to specify the CPU architecture of your own device.
+* Whether the browser is desktop, mobile, or tablet. If <code>Mobile</code> and <code>Tablet</code> are absent from the string, then it's assumed to be a desktop browser.
+* browser engine revision — <code>rv:38.0</code>
+* browser engine name and version — <code>Gecko/38.0</code>
+* Actual browser name and version — <code>Firefox/38.0</code> or <code>IceCat/38.0</code> or some other.
+* Some mobile device manufacturers also include device information, out of which a device make and model can be inferred.
+
+==As desktop to Hangouts==
+Firefox and derivatives have the <code>about:config</code> deep settings page.
+
+* In <code>about:config</code> — do the following to override the default browser user agent to identify as a desktop browser — for Hangouts only:
+* Create a string setting named
+
+ general.useragent.hangouts.google.com
+
+* specify that the setting parameter is a string,
+* and set the string value to one of the following:
+
+:If using Firefox:
+
+ Mozilla/5.0 (X11; Linux armv7l; rv:38.0) Gecko/38.0 Firefox/38.0
+
+:If using GNU IceCat:
+
+ Mozilla/5.0 (X11; Linux armv7l; rv:38.0) Gecko/38.0 IceCat/38.8.0
+
+The above ^ UA string is for GNU IceCat 38.8.0, and the string does several things: two parameters report the browser as a desktop app, one tells that it uses a 32-bit ARM CPU, and the last one says it's not Firefox.
+
+To wit:
+*<code>X11</code> is the platform part of the string, also the name of the graphical environment, where X stands for X Window System.
+*<code>Linux</code> is the operating system.
+*<code>armv7l</code> is the CPU architecture the browser is running on. This is the part that can vary device-by-device, and a diligent user might want to specify one on their own. Here, it's ARMv7, and 'l' probably stands for low-endian.
+*While these are the main markers, that the system reported as a desktop system, then it's actually the omission of <code>Android</code>, <code>Mobile</code>, and <code>Tablet</code> parameters in the string that tells outright, that it's a non-mobile browser.
+* <code>38.0</code>is the browser version and the revision number of the Gecko rendering engine. Up until the last parameter, the user must specify an integer, such as 38.0, but ''not'' 38.8.0. Only at IceCat/38.8.0 can the full version number be used. When it's Firefox, then it can stay at 38.0 or whichever version is in use.
+
+==References==
+<references/>
