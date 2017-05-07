@@ -19,7 +19,7 @@ In effect, a user-agent string can tell a lot about the computing environment an
 
 This is a sample user-agent string for GNU IceCat that identifies itself as a desktop browser:
 
- Mozilla/5.0 (X11; Linux armv7l; rv:38.0) Gecko/38.0 IceCat/38.8.0
+<code>Mozilla/5.0 (X11; Linux armv7l; rv:38.0) Gecko/38.0 IceCat/38.8.0</code>
 
 As it is, this and other UA strings usually contain the following:<ref>[https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/User-Agent/Firefox#General_form User-Agent/Firefox - Mozilla Developer Network]</ref>
 * platform —
@@ -38,24 +38,24 @@ Firefox and derivatives have the <code>about:config</code> deep settings page.
 * In <code>about:config</code> — do the following to override the default browser user agent to identify as a desktop browser — for Hangouts only:
 * Create a string setting named
 
- general.useragent.hangouts.google.com
+<code>general.useragent.hangouts.google.com</code>
 
 * specify that the setting parameter is a string,
 * and set the string value to one of the following:
 
 :If using Firefox:
 
- Mozilla/5.0 (X11; Linux armv7l; rv:38.0) Gecko/38.0 Firefox/38.0
+<code>Mozilla/5.0 (X11; Linux armv7l; rv:38.0) Gecko/38.0 Firefox/38.0</code>
 
 :If using GNU IceCat:
 
- Mozilla/5.0 (X11; Linux armv7l; rv:38.0) Gecko/38.0 IceCat/38.8.0
+<code>Mozilla/5.0 (X11; Linux armv7l; rv:38.0) Gecko/38.0 IceCat/38.8.0</code>
 
 The above ^ UA string is for GNU IceCat 38.8.0, and the string does several things: two parameters report the browser as a desktop app, one tells that it uses a 32-bit ARM CPU, and the last one says it's not Firefox.
 
 To wit:
 *<code>X11</code> is the platform part of the string, also the name of the graphical environment, where X stands for X Window System.
-*<code>Linux</code> is the operating system.
+*<code>Linux</code> is the operating system, as Android uses the Linux kernel. The string should not contain <code>Android</code>, lest it be identified as a mobile device.
 *<code>armv7l</code> is the CPU architecture the browser is running on. This is the part that can vary device-by-device, and a diligent user might want to specify one on their own. Here, it's ARMv7, and 'l' probably stands for low-endian.
 *While these are the main markers, that the system reported as a desktop system, then it's actually the omission of <code>Android</code>, <code>Mobile</code>, and <code>Tablet</code> parameters in the string that tells outright, that it's a non-mobile browser.
 * <code>38.0</code> is the browser version and the revision number of the Gecko rendering engine. Up until the last parameter, the user must specify an integer, such as <code>38.0</code> — but ''not'' 38.8.0.
